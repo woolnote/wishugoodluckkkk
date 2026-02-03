@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最可愛的妳！每日幸運指南 ⚡️</title>
+    <style>
+        :root {
+            --hot-pink: #FF007F;
+            --neon-blue: #00F3FF;
+            --bright-yellow: #FFEA00;
+            --neon-green: #39FF14;
+            --bg-color: #FFF9FC;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            /* 背景點點更明顯 */
+            background-image: radial-gradient(#FFB6C1 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+        }
+
+        /* 拍立得照片：色彩強烈對比框 */
+        .photo-frame {
+            position: absolute;
+            background: white;
+            padding: 10px 10px 35px 10px;
+            box-shadow: 8px 8px 0px var(--hot-pink); /* 強烈硬陰影 */
+            border: 3px solid var(--neon-blue);
+            z-index: 1;
+        }
+        .photo-frame img {
+            width: 150px;
+            height: auto;
+            display: block;
+        }
+
+        /* 檔名路徑定位 */
+        .p1 { top: 5%; left: 5%; transform: rotate(-10deg); border-color: var(--hot-pink); box-shadow: 8px 8px 0px var(--neon-blue); }
+        .p2 { bottom: 8%; left: 3%; transform: rotate(15deg); }
+        .p3 { top: 8%; right: 5%; transform: rotate(12deg); }
+        .p4 { bottom: 5%; right: 4%; transform: rotate(-10deg); border-color: var(--neon-green); }
+        .p5 { top: 40%; left: 1%; transform: rotate(-5deg); box-shadow: 8px 8px 0px var(--bright-yellow); }
+
+        /* 大量裝飾元素 */
+        .deco-sticker {
+            position: absolute;
+            font-size: 40px;
+            z-index: 5;
+            filter: drop-shadow(2px 2px 0px white);
+            pointer-events: none;
+        }
+
+        .main-card {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 15px 15px 0px var(--hot-pink); /* 強烈陰影 */
+            width: 420px;
+            text-align: center;
+            z-index: 10;
+            border: 5px solid var(--neon-blue);
+            position: relative;
+        }
+
+        /* 卡片四周的插畫點綴 */
+        .card-deco { position: absolute; font-size: 50px; }
+        .d1 { top: -40px; right: -40px; }
+        .d2 { bottom: -30px; left: -40px; }
+        .d3 { top: -30px; left: -40px; }
+
+        h1 { font-size: 2.2rem; color: var(--hot-pink); text-shadow: 3px 3px 0px var(--bright-yellow); margin-bottom: 10px; }
+        .date { font-size: 1.1rem; color: #555; font-weight: bold; margin-bottom: 40px; }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            background: #fdfdfd;
+            margin: 18px 0;
+            padding: 15px 25px;
+            border-radius: 20px;
+            border: 3px solid #eee;
+            transition: all 0.2s;
+        }
+        .item-row:hover { transform: scale(1.05); border-color: var(--hot-pink); }
+
+        .tag {
+            font-size: 0.9rem;
+            padding: 5px 12px;
+            border-radius: 10px;
+            margin-right: 20px;
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .val { font-size: 1.3rem; color: #333; font-weight: 900; }
+
+        .footer { margin-top: 40px; font-size: 1rem; color: var(--hot-pink); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="photo-frame p1"><img src="sticker.webp"></div>
+    <div class="photo-frame p2"><img src="sticke1r.webp"></div>
+    <div class="photo-frame p3"><img src="sticke2r.webp"></div>
+    <div class="photo-frame p4"><img src="stick3er.webp"></div>
+    <div class="photo-frame p5"><img src="stick23er.webp"></div>
+
+    <div class="deco-sticker" style="top:25%; left:30%;">💖</div>
+    <div class="deco-sticker" style="bottom:20%; right:30%;">🌈</div>
+    <div class="deco-sticker" style="top:60%; right:15%;">⭐️</div>
+    <div class="deco-sticker" style="top:15%; left:45%;">🔥</div>
+    <div class="deco-sticker" style="bottom:10%; left:25%;">🍦</div>
+    <div class="deco-sticker" style="top:80%; right:20%;">🦋</div>
+
+    <div class="main-card">
+        <div class="card-deco d1">🌺</div>
+        <div class="card-deco d2">🐱</div>
+        <div class="card-deco d3">🍭</div>
+
+        <h1>今日幸運指南 ✨</h1>
+        <div class="date" id="date-display">2026年2月3日</div>
+
+        <div class="item-row">
+            <span class="tag" style="background: var(--hot-pink);">幸運色</span>
+            <span class="val" id="color-val">乾燥玫瑰</span>
+        </div>
+
+        <div class="item-row">
+            <span class="tag" style="background: var(--neon-blue); color: #000;">幸運小物</span>
+            <span class="val" id="item-val">亮晶晶耳環</span>
+        </div>
+
+        <div class="item-row">
+            <span class="tag" style="background: var(--neon-green); color: #000;">建議穿搭</span>
+            <span class="val" id="outfit-val">牛仔外套搭配長裙</span>
+        </div>
+
+        <div class="footer">⚡️ 妳就是今天最閃亮的存在 ⚡️</div>
+    </div>
+
+    <script>
+        const luckyData = {
+            colors: ["螢光粉", "寶石藍", "檸檬黃", "青蘋果綠", "丁香紫", "烈焰紅"],
+            items: ["特調咖啡", "貓貓貼紙", "時尚墨鏡", "限定唇膏", "亮片手鏈"],
+            outfits: ["潮流大寬褲", "短版上衣+皮短裙", "彩色條紋毛衣", "亮色系運動風"]
+        };
+
+        function init() {
+            const now = new Date();
+            const seed = now.getFullYear() + now.getMonth() + now.getDate();
+            
+            document.getElementById('date-display').innerText = now.toLocaleDateString('zh-TW', { 
+                year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' 
+            });
+
+            document.getElementById('color-val').innerText = luckyData.colors[seed % luckyData.colors.length];
+            document.getElementById('item-val').innerText = luckyData.items[(seed * 2) % luckyData.items.length];
+            document.getElementById('outfit-val').innerText = luckyData.outfits[(seed * 3) % luckyData.outfits.length];
+        }
+        init();
+    </script>
+</body>
+</html>
